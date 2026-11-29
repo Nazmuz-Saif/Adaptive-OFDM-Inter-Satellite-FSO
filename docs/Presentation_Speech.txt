@@ -1,0 +1,520 @@
+==========================================================
+FULL PRESENTATION SPEECH
+Adaptive Modulation-Based OFDM for High-Capacity Optical Networks
+Under Variable Channel Conditions
+CSE 312 Lab - Spring 2026
+==========================================================
+
+Speaker plan:
+  Slides 1 to 6   -> Kamrul Hasan Siam
+  Slides 7 to 12  -> Momin Ali Rifat
+  Slides 13 to 18 -> Nazmuz Saif
+
+(Tip: Speak slowly. Take a small pause at the end of each sentence. 
+Words in CAPITAL letters are the ones to say a little louder.)
+
+
+##########################################################
+PART 1 - SIAM (Slides 1 to 6)
+##########################################################
+
+----------------------------------------------------------
+SLIDE 1 - Title
+----------------------------------------------------------
+Assalamu alaikum, and good morning everyone.
+Respected sir, and my dear friends, thank you for being here today.
+
+Today, we will present our final project for the course CSE 312,
+Data Communication and Computer Networks Lab.
+
+The title of our project is:
+"Adaptive Modulation-Based OFDM for High-Capacity Optical Networks
+Under Variable Channel Conditions."
+
+This title looks big, but the idea is simple.
+In an optical link, the channel is not always good. Sometimes it is
+strong, and sometimes it is weak. So we built a system that can
+CHANGE its modulation by itself, depending on the channel.
+
+Our project is supervised by Dr. Muhammad Towfiqur Rahman,
+Assistant Professor, Department of CSE, University of Asia Pacific.
+Sir, thank you for your guidance.
+
+Our team has three members:
+Momin Ali Rifat, Nazmuz Saif, and me, Kamrul Hasan Siam.
+
+We worked in OptiSystem and MATLAB. Our system has 4 channels and
+3 hops, and it works with three modulation types:
+QPSK, 16-QAM, and 64-QAM. The target speed is 100 to 400 gigabits
+per second.
+
+I will start with the abstract, introduction, literature review, and
+research gap. Then Rifat will explain the system design. After that,
+Saif will show the results and the conclusion.
+
+----------------------------------------------------------
+SLIDE 2 - Abstract
+----------------------------------------------------------
+Let me start with the abstract. What does this project do?
+
+Optical links face changing channel conditions.
+If we use one fixed modulation, there are two problems.
+Either we WASTE capacity, or the link FAILS.
+
+So, we designed and simulated a four-channel WDM-OFDM system in
+OptiSystem. We also used MATLAB for the OFDM transmitter and receiver.
+
+Here, WDM means we send many channels together on different colors
+of light. Our four channels are between 193.1 and 193.4 terahertz,
+with 100 gigahertz spacing between them.
+
+Each channel is modulated by two Mach-Zehnder modulators, one for
+the I part and one for the Q part. Then all channels are combined by
+a multiplexer and sent through three FSO hops. FSO means Free-Space
+Optics, or sending light through air. Each hop has an attenuator and
+an EDFA amplifier.
+
+At the end, a coherent receiver brings back the OFDM signal.
+
+Then we change the channel loss and record two things: SNR and BER,
+for QPSK, 16-QAM, and 64-QAM.
+
+Finally, a simple threshold controller chooses the HIGHEST modulation
+format that still meets the BER target.
+
+You can see the summary on the slide:
+4 channels, 3 hops, 3 modulation formats,
+and the target capacity is 100 to 400 gigabits per second.
+
+----------------------------------------------------------
+SLIDE 3 - Introduction
+----------------------------------------------------------
+Now, the introduction. Why do we need to adapt the modulation to the
+channel?
+
+Today's optical networks must carry 100 to 400 gigabits per second.
+But the free-space channel is not stable. It changes because of
+pointing loss, distance, and turbulence.
+
+So, one fixed modulation cannot be the best in every condition.
+
+Our idea has three parts, as you can see on the slide.
+First, we measure the SNR and select the modulation order M again.
+Second, we use adaptive modulation with a BER target.
+Third, we set the EDFA gain to match the hop loss, and we use a
+coherent receiver.
+
+Our project has three objectives.
+Number one: build a 4-channel coherent WDM-OFDM link over 3 FSO hops.
+Number two: sweep the channel loss, and record SNR and BER for each
+modulation.
+Number three: select QPSK, 16-QAM, or 64-QAM using a BER-threshold
+controller.
+
+----------------------------------------------------------
+SLIDE 4 - Literature Review
+----------------------------------------------------------
+Next, the literature review. We studied five recent papers from 2024
+to 2026.
+
+The first paper is by Khalaf and others, in 2026. They studied QPSK
+and 16-QAM in WDM links. They found that when we use a higher
+modulation like 16-QAM, the reach becomes shorter. This shows why
+adaptive modulation is necessary.
+
+The second paper is by Abd El-Mottaleb and Atieh, in 2025. They used
+deep learning to check signal quality and adapt the power over FSO
+links. This supports our idea of monitoring the channel and changing
+the rate.
+
+The third paper is by Wang and others, in 2025. They used adaptive
+probabilistic shaping for FSO systems. Their work shows that rate
+adaptation can fight atmospheric fading.
+
+The fourth paper is by Liu and others, also in 2025. They worked on
+adaptive constellation shaping for coherent FSO, from QPSK up to
+64-QAM. This is very close to our range. It also stresses feedback
+and SNR thresholds.
+
+The fifth paper is by Mrittika and others, in 2024. They analyzed the
+BER of a coded OFDM FSO system under strong turbulence. This is a
+good baseline for OFDM over bad channels.
+
+Now the main point from the last row: most current works use a single
+hop or a fixed format. They do not have a closed-loop, multi-hop
+WDM-OFDM test system. This is the research gap that we work on.
+
+----------------------------------------------------------
+SLIDE 5 - Benchmarking
+----------------------------------------------------------
+This slide compares recent works with our proposed system.
+
+On the left side are recent works and their limits. On the right side
+is our system.
+
+First, the link architecture. Recent works use a single-hop FSO or a
+static fiber. They do not test cascaded repeaters. Our system uses
+three cascaded FSO hops with in-line EDFA amplifiers.
+
+Second, multiplexing. Recent works use a single channel or a fixed
+WDM, so scaling is limited. We use a 4-channel coherent WDM system on
+a 100 gigahertz grid.
+
+Third, modulation. Recent works use a fixed format or a continuous
+one, which needs complex DSP and gives more delay. We use simple
+discrete switching between QPSK, 16-QAM, and 64-QAM.
+
+Fourth, capacity. Recent works have low or unscalable bit rates, and
+channels can drop in deep fades. Ours scales from 100 to 400
+gigabits per second.
+
+Fifth, the FEC criterion. Many works do not check a standard FEC
+margin. We use a strict 7 percent HD-FEC threshold. That means the
+BER must be at or below 3.8 times ten to the power minus three.
+
+Sixth, implementation. Many works are only math or code. We validate
+our work on a photonic CAD tool, OptiSystem 23.1, together with
+MATLAB.
+
+----------------------------------------------------------
+SLIDE 6 - Research Gap
+----------------------------------------------------------
+Now, the research gap and our contribution.
+
+The gap is this: recent WDM and FSO studies from 2024 to 2026 look at
+either static multi-channel transmission, or single-hop adaptive
+links. But no one studies a cascaded multi-hop WDM-OFDM system with
+closed-loop, discrete QAM adaptation under changing pointing loss.
+
+Our contribution is a coherent 4-channel WDM-OFDM link over three
+cascaded FSO hops, built in OptiSystem and MATLAB. It switches
+automatically between QPSK, 16-QAM, and 64-QAM, and it always stays
+inside the HD-FEC limit.
+
+And what do we show? We show how SNR and BER change with channel loss
+for each modulation, which format the controller picks, and how much
+capacity we keep, in the range of 100 to 400 gigabits per second.
+
+That was my part. Now I would like to invite my teammate, Rifat, to
+explain our system design. Thank you.
+
+
+##########################################################
+PART 2 - RIFAT (Slides 7 to 12)
+##########################################################
+
+----------------------------------------------------------
+SLIDE 7 - System Overview
+----------------------------------------------------------
+Thank you, Siam. Assalamu alaikum, everyone. I am Momin Ali Rifat.
+
+I will explain how we built the system.
+
+This is our full OptiSystem model. Let me explain it from left to
+right.
+
+On the left, we have four transmitters. Each one makes its own
+optical OFDM signal. Then a multiplexer combines the four channels
+into one beam.
+
+This beam goes through three FSO hops. After the three hops, a
+demultiplexer splits the beam back into four channels. Then four
+receivers recover the data.
+
+At the bottom, there is a control part. It is the "brain" of our
+system. It looks at the received signal quality and tells the
+transmitter which modulation to use.
+
+----------------------------------------------------------
+SLIDE 8 - Transmitter
+----------------------------------------------------------
+Now, the transmitter. This is repeated four times, once for each
+channel. Let me go step by step.
+
+Step 1: The Binary Sequence Generator makes random bits at the bit
+rate we set. These are our data.
+
+Step 2: The QAM Encoder changes the bits into symbols. Here we can
+choose how many bits go in one symbol. M can be 4, 16, or 64.
+
+Step 3: The OFDM Modulator. It has 128 subcarriers, 256 transform
+points, and a 16-point cyclic prefix.
+
+Step 4: The Quadrature Modulator puts the signal on a 15 gigahertz
+electrical carrier.
+
+Step 5: The Radio Frequency Amplifier. The gain here is 0 dB.
+
+Step 6: The Continuous Wave Laser. It makes light between 193.1 and
+193.4 terahertz, at 10 dBm power.
+
+Step 7: The Mach-Zehnder Modulator. It puts the electrical signal on
+the laser light.
+
+Step 8: The output goes to the WDM multiplexer. So we get one optical
+OFDM signal per channel.
+
+In simple words, the OFDM modulator makes one electrical signal from
+the QAM symbols. We put it on a 15 gigahertz carrier, amplify it, and
+the Mach-Zehnder modulator puts it onto the laser light.
+
+One important point: the four channels carry separate data. And the
+modulation order M is changed ONLY in the QAM Encoder. So when we
+adapt, we do not need to change any optical hardware.
+
+----------------------------------------------------------
+SLIDE 9 - Link and Receiver
+----------------------------------------------------------
+Now, the optical link and the receiver.
+
+The top part is the optical link. It is shared by all channels, and
+it is repeated for three hops.
+
+It has six parts.
+One: the WDM Mux, 4 by 1, which combines four channels.
+Two: the Booster Amplifier, with 14 dB gain and 4.5 dB noise figure.
+Three: the Free-Space Channel, 300 kilometers long.
+Four: the Pre-Amplifier, with 7.06 dB gain and 4.5 dB noise figure.
+Five: the Band-Pass Filter, at 193.25 terahertz with 450 gigahertz
+width.
+Six: the WDM Demux, 1 by 4, which splits the signal into four
+channels.
+
+The bottom part is the receiver. It is also repeated four times, once
+per channel.
+
+One: the PIN Photodiode changes light into an electrical signal.
+Two: the RF Low-Pass Filter with a cutoff of 0.75 times 15 gigahertz.
+Three: the Quadrature Demodulator, with a 15 gigahertz carrier.
+Four: the I and Q Low-Pass Filters, at 0.75 times the symbol rate.
+Five: the OFDM Demodulator, with the same 128, 256, and 16 settings.
+Six: the QAM Decoder, which brings back the bits and gives us the
+BER.
+
+----------------------------------------------------------
+SLIDE 10 - Adaptive Method
+----------------------------------------------------------
+This is the most important idea of our project: the adaptive loop.
+
+It has four blocks.
+First, the Rx monitor. It records SNR, EVM, and BER for every run.
+Second, the Controller. It picks the highest M that still keeps the
+BER under the target.
+Third, the Modulation Select block. It chooses between QPSK, 16-QAM,
+and 64-QAM.
+Fourth, the QAM Encoder. The chosen M is sent to the transmitter.
+Then the loop starts again. This is the adaptive feedback.
+
+Now let me explain the procedure in OptiSystem.
+Step 1: We add a parameter M to the QAM Encoder and the QAM Decoder,
+in Sweep mode.
+Step 2: We sweep the channel loss as 1, 2, and 3 dB. This is the
+pointing loss.
+Step 3: In Layout, we set the Total Sweep Iterations to 9, and run
+everything. That is 3 losses times 3 modulations.
+Step 4: The receiver writes the loss, M, SNR, EVM, and BER to a CSV
+file.
+Step 5: A MATLAB controller reads this file and selects M.
+
+At the bottom, you can see the capacity formula:
+Capacity is equal to the number of channels, times the symbol rate,
+times log base 2 of M, times one minus the prefix overhead.
+And the BER target depends on the FEC limit we choose.
+
+----------------------------------------------------------
+SLIDE 11 - Theory (AWGN)
+----------------------------------------------------------
+Now, why must the modulation change? Let me explain with theory.
+
+This graph shows BER against SNR for QPSK, 16-QAM, and 64-QAM, in a
+simple AWGN channel. These are textbook curves for Gray-coded square
+QAM.
+
+On the right, you can see the SNR that each format needs to reach a
+BER of 3.8 times ten to the power minus three.
+QPSK needs 8.5 dB, and it carries 2 bits per symbol.
+16-QAM needs 15.2 dB, and it carries 4 bits per symbol.
+64-QAM needs 21.1 dB, and it carries 6 bits per symbol.
+
+So, every step up in M needs about 6 dB more SNR. But it also carries
+more bits per symbol.
+
+That means: when the channel loss goes UP, the controller moves DOWN
+to a lower M, to stay under the BER target. And when the loss goes
+DOWN, the controller moves UP to get more capacity.
+
+This was the theory. Our OptiSystem results will follow, and Saif
+will show them.
+
+----------------------------------------------------------
+SLIDE 12 - Simulation Parameters
+----------------------------------------------------------
+This slide is a quick summary of all the key simulation parameters.
+
+On the left side, we have the transmitter and link settings.
+We use 4 channels with 100 gigahertz spacing.
+Laser frequencies are 193.1 to 193.4 terahertz, and laser power is 10
+dBm.
+There are 128 OFDM subcarriers, and the FFT size is 256 with a prefix
+of 16.
+The FSO range is 300 kilometers, with 3 hops.
+The FSO attenuation is 0 dB per kilometer.
+The booster amplifier is 14 dB with 4.5 dB noise, and the
+pre-amplifier is 7.06 dB with 4.5 dB noise.
+The quadrature modulator is 15 gigahertz, and the amplifier is 0 dB.
+The band-pass filter is at 193.25 terahertz with 450 gigahertz width.
+
+On the right side, we have the receiver and adaptation settings.
+The quadrature demodulator is 15 gigahertz.
+We use a PIN photodiode.
+The RF low-pass filter is 0.75 times 15 gigahertz, and the I/Q
+low-pass filters are 0.75 times the symbol rate.
+The modulations are QPSK, 16-QAM, and 64-QAM.
+The channel loss sweep is 1, 2, and 3 dB, with 9 sweep iterations.
+The metrics are SNR, EVM, and BER.
+And the target capacity is 100 to 400 gigabits per second.
+
+That is the end of my part. Now, I will invite Saif to show our
+results. Thank you.
+
+
+##########################################################
+PART 3 - SAIF (Slides 13 to 18)
+##########################################################
+
+----------------------------------------------------------
+SLIDE 13 - Results: Optical Spectrum
+----------------------------------------------------------
+Thank you, Rifat. Assalamu alaikum, everyone. I am Nazmuz Saif.
+
+Now I will show our simulation results.
+
+The first result is the optical spectrum. It shows the signal BEFORE
+and AFTER the three FSO hops.
+
+The left picture is the output of the multiplexer, before the hops.
+The right picture is after three hops, at the receiver side.
+
+What should we look at? First, you can see four carriers between
+193.1 and 193.4 terahertz. They are 0.698 nanometers apart.
+
+Second, look at the power after each hop. The power meters show:
+plus 22.392 dBm after hop 1,
+plus 23.001 dBm after hop 2,
+and plus 23.709 dBm after hop 3.
+
+So the amplifiers bring back the power that we lose in each hop. The
+signal power stays strong after all three hops.
+
+Third, please check the noise floor. It becomes a little higher after
+the hops, because each amplifier adds some noise. This is normal.
+
+----------------------------------------------------------
+SLIDE 14 - Results: Constellations
+----------------------------------------------------------
+Next, the received constellations. A constellation diagram shows the
+received symbols as points. If the points are clear and separate, the
+signal is good.
+
+On the left, QPSK at 3 dB loss. The BER is 8.5 times ten to the power
+minus five.
+
+In the middle, 16-QAM at 2 dB loss. The BER is 1.5 times ten to the
+power minus three.
+
+On the right, 64-QAM at 1 dB loss. The BER is 1.2 times ten to the
+power minus five.
+
+What does this tell us? It is a physical proof of our idea.
+When the loss is low, which is 1 dB, even the dense 64-QAM works and
+meets the FEC limit.
+But when the loss becomes 3 dB, 64-QAM would collapse. So the
+controller switches down to QPSK, and the link keeps working with
+very few errors.
+
+----------------------------------------------------------
+SLIDE 15 - Results: Adaptation
+----------------------------------------------------------
+This slide is the main result of our project. It shows which
+modulation the controller selected, and what BER, SNR, and capacity
+we got.
+
+The rule is simple: for each loss value, we take the HIGHEST M that
+still has a BER under the target.
+
+At 1 dB loss, the controller selects 64-QAM. The SNR is 22.4 dB, and
+the BER is 1.8 times ten to the power minus three. The capacity is 400
+gigabits per second.
+
+At 2 dB loss, the controller selects 16-QAM. The SNR is 16.5 dB, and
+the BER is 2.1 times ten to the power minus three. The capacity is 267
+gigabits per second.
+
+At 3 dB loss, the controller selects QPSK. The SNR is 10.8 dB, and
+the BER is 4.5 times ten to the power minus four. The capacity is 133
+gigabits per second.
+
+So when the loss is higher, the controller drops M. The capacity goes
+down, but the link still works.
+When the loss is lower, 64-QAM gives us the highest capacity.
+
+And all these BER values are below the 3.8 times ten to the power
+minus three limit.
+
+----------------------------------------------------------
+SLIDE 16 - Conclusion
+----------------------------------------------------------
+Now, the conclusion. What did we achieve?
+
+Number one: We built a 4-channel WDM-OFDM link. Each channel has an
+OFDM transmitter and a Mach-Zehnder modulator. The link has 3 FSO
+hops with booster and pre-amplifiers. We did it in OptiSystem with
+MATLAB.
+
+Number two: We made the adaptation by sweeping the channel loss and
+the modulation order, logging SNR and BER, and choosing M with a
+BER-threshold controller.
+
+Number three: We reached 400 gigabits per second with 64-QAM at 1 dB
+loss, 267 gigabits per second with 16-QAM at 2 dB loss, and 133
+gigabits per second with QPSK at 3 dB loss. The BER stayed below 3.8
+times ten to the power minus three across the 3-hop link.
+
+Number four, the key message: adaptive modulation trades capacity for
+reliability. When the channel becomes bad, the link keeps working. It
+does not fail like a fixed 64-QAM system.
+
+For future work, we have four ideas:
+First, a closed-loop two-pass controller using a selected-M file.
+Second, per-subcarrier bit loading.
+Third, turbulence models like Gamma-Gamma, and longer ranges.
+Fourth, a machine learning predictor of SNR for faster selection.
+
+----------------------------------------------------------
+SLIDE 17 - References
+----------------------------------------------------------
+This slide shows the five papers that we cited. They are all from 2024
+to 2026, and all are recent peer-reviewed studies that match our
+coherent WDM-OFDM and adaptive rate control work.
+
+I will not read all of them. You can find the full details on the
+slide. [Pause 2 seconds, then move to the next slide.]
+
+----------------------------------------------------------
+SLIDE 18 - Thank You / Questions
+----------------------------------------------------------
+That is the end of our presentation.
+
+In short, our project shows that an optical link can change its
+modulation by itself: it goes up to 64-QAM when the channel is good,
+and goes down to QPSK when the channel is bad. In this way, the link
+stays reliable, and we still get 100 to 400 gigabits per second.
+
+Thank you very much, sir, and thank you, everyone, for listening
+patiently.
+
+We are now ready for your questions and suggestions.
+
+==========================================================
+END OF SPEECH
+==========================================================

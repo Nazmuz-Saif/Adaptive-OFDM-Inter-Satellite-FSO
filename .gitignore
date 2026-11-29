@@ -1,0 +1,28 @@
+# OptiSystem temporary / log files (keep the .osd model itself)
+*.bak
+*.tmp
+*~
+Model/build_log.txt
+Model/component_dump.txt
+Model/optisystem_clsids.txt
+Model/__pycache__/
+__pycache__/
+*.pyc
+
+# MATLAB
+*.asv
+*.autosave
+*.mex*
+slprj/
+Matlab Code/results/hop_monitor_log.csv
+Matlab Code/results/hop_monitor_debug.txt
+Matlab Code/results/run_all_errors.txt
+Matlab Code/check_setup_report.txt
+Matlab Code/optisystem_data/optisystem_results.csv
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+~$*

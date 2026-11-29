@@ -1,0 +1,15 @@
+FIXED IN VERSION 3 (from your second run)
+ * Names that were wrong: "Bits per symbol" is "Bits per symbol (b/sym)"; "Number of IFFT points" is "Number of FFT points".
+ * Satellite FSO Channel: your component_dump showed SAT role = Ground-Tx to SAT-Rx, heights 0.01 / 500 km (so Range was clamped to
+   499.99 km) and pointing errors 2.5 urad. The script now tries the SAT-to-SAT role, sets heights 500 / 800 km, range 300 km,
+   pointing errors 0, beam waist 9.87 cm (matches the 0.01 mrad divergence). If any option name is not accepted it is listed as a note.
+   The FSO loss is computed by the component, so run --calibrate (or set the pre-amp gain by hand = measured loss - 14 dB).
+ * Mach-Zehnder in 23.1 has only Extinction ratio / chirp / symmetry factor (normalised input). The old voltage settings are gone.
+ * OFDM subcarrier position: User defined position = YES, Position array = 65 -> 128 subcarriers centred around 0 Hz.
+ * Quadrature Demodulator has its own 5 MHz low-pass by default; it is now 9 GHz.
+ * BER Analyzer / Eye analyzer: inputs are now chosen by NAME (Bit Sequence / Input), not by the first compatible port
+   (which had been the "Reference" port).
+ * Matlab component: default 0 input / 0 output ports. The script sets "Number of input ports" / "Number of output ports" = 1 and
+   inserts it after each hop filter when the port types match (optical). Run commands are hop_monitor1/2/3.
+ * MATLAB side: run_all works (you confirmed). hop_monitor started by hand now prints a friendly message instead of an error:
+   it only runs inside OptiSystem, where InputPort1 exists.

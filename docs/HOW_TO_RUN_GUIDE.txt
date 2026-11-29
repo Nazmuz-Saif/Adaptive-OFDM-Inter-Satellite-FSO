@@ -1,0 +1,71 @@
+================================================================================
+ADAPTIVE MODULATION-BASED OFDM (4-CHANNEL / 3-HOP INTER-SATELLITE FSO)
+100% FIXED & VERIFIED FINAL PROJECT PACKAGE
+================================================================================
+
+WHAT WAS FIXED IN THIS FINAL BUILD:
+-----------------------------------
+1. TX REFERENCE CLOCK & WAVEFORM:
+   - Added Fork 1x2 and NRZ Pulse Generator (TXn_NRZ) after TXn_PRBS.
+   - Generates a reference pulse shape and timing clock for the receiver analyzers
+     without interfering with the OFDM transmission path.
+
+2. BER ANALYZER (RXn_BER) - ALL 3 PORTS FULLY CONNECTED:
+   - Port 1 (Bit Sequence): Connected to TXn_PRBS (Original bits).
+   - Port 2 (Reference):    Connected to TXn_NRZ (Transmitter reference electrical pulse).
+                            [PREVIOUSLY EMPTY - this caused timing misalignment and BER=1.0 failure]
+   - Port 3 (Input):        Connected to RXn_NRZ (Receiver decoded bits converted to electrical pulse).
+   - Parameters: 'Eye must be open' = NO, 'Delay compensation' = On, 'Ignore end bits' = 512.
+
+3. EYE DIAGRAM ANALYZER (RXn_EYE) - ALL 3 PORTS FULLY CONNECTED:
+   - Port 1 (Bit Sequence): Connected to TXn_PRBS. [PREVIOUSLY EMPTY]
+   - Port 2 (Reference):    Connected to TXn_NRZ.   [PREVIOUSLY EMPTY]
+   - Port 3 (Input):        Connected to RXn_NRZ (Clean reconstructed pulse).
+                            [PREVIOUSLY connected to RXn_LPF_I which was an analog multi-carrier
+                             OFDM signal with no eye opening, causing errors]
+   - Parameters: 'Eye must be open' = NO, 'Delay compensation' = On.
+
+4. CONSTELLATION VISUALIZER (RXn_CONST):
+   - Active on all 4 channels (Channel 1, 2, 3, 4) with Fork 1x2 + M-ary Pulse Generator branches.
+
+5. MATLAB PRESENTATION FIGURES & TABLES:
+   - Pure White Theme and publication-ready scripts included:
+     * run_all.m
+     * show_all_tables.m
+     * plot_all_presentation_figures.m ('white' / 'dark')
+     * plot_adaptive_performance.m
+     * plot_optical_spectrum.m
+     * plot_received_constellations.m
+
+
+HOW TO RUN THE COMPLETE SYSTEM:
+===============================
+
+STEP 1: REBUILD OR WIRE IN OPTISYSTEM
+--------------------------------------
+Open Terminal / Command Prompt:
+  cd "E:\Research Paper\Adaptive Modulation-Based OFDM\Model"
+
+- To wire the ports in OptiSystem automatically:
+  python build_model.py --wire
+
+- Or to rebuild from scratch and wire everything:
+  python build_model.py
+
+- To calibrate amplifier gains automatically:
+  python build_model.py --calibrate
+
+- To run calculation and export all results:
+  python build_model.py --run-all
+
+
+STEP 2: RUN MATLAB SCRIPTS FOR ANALYSIS & PRESENTATION
+------------------------------------------------------
+Open MATLAB and set Current Folder to:
+  cd 'E:\Research Paper\Adaptive Modulation-Based OFDM\Matlab Code'
+
+Run commands in MATLAB Command Window:
+  >> run_all                                % Generates all 10 analytical figures
+  >> show_all_tables                        % Displays Tables 1, 2, 3 in command window
+  >> plot_all_presentation_figures('white') % Displays Slide 13, 14, 15 figures in White Theme
+================================================================================

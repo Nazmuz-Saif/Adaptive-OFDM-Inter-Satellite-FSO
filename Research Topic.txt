@@ -1,0 +1,9 @@
+Research Topic:
+Adaptive Modulation-Based OFDM for High-Capacity Optical Networks Under Variable Channel Conditions [100–400 Gb/s, QPSK/16-QAM/64-QAM adaptation]
+
+OptiSystem Features:
+Satellite FSO Channel + WDM + amplifiers
+
+Potential Novelty:
+Study multiple inter satellite hops and accumulated impairments.
+
